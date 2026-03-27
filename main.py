@@ -47,11 +47,13 @@ model.compile(optimizer='adam', loss='categorical_crossentropy', metrics=['accur
 # history for the model 
 history = model.fit(x_train, y_train, epochs=5)
 
+model.save("my_model.h5")
+
 test_loss, test_acc = model.evaluate(x_test, y_test, verbose=2)
 print("Accuracy:", test_acc)
 print("Loss:", test_loss)
 
-# at this parte we see the loos and accurcy graphes 
+# at this parte we see the loss and accuracy graphes 
 train_loss = history.history['loss']
 train_acc = history.history['accuracy']
 
@@ -72,6 +74,20 @@ plt.xlabel('Épochs')
 plt.ylabel('Accuracy')
 plt.title('Évolution de Accuracy')
 plt.legend()
+plt.show()
+
+# the model here predict 6 new images
+predictions = model.predict(x_test[:6])
+pred_labels = np.argmax(predictions, axis=1) 
+# Affichage des prédictions dans une grille 3x2
+plt.figure(figsize=(8, 10))
+for i in range(6):
+    plt.subplot(3, 2, i + 1)
+    plt.imshow(x_test[i].reshape(28, 28), cmap="gray")
+    plt.title(f"Pred: {pred_labels[i]}\nTrue: {y_test[i]}")
+    plt.axis("off")
+
+plt.tight_layout()
 plt.show()
 
 
