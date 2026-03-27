@@ -43,3 +43,36 @@ print(f"Train: {x_train.shape}, Labels: {y_train.shape}")
 print(f"Test: {x_test.shape}, Labels: {y_test.shape}")
 
 model.compile(optimizer='adam', loss='categorical_crossentropy', metrics=['accuracy'])
+
+# history for the model 
+history = model.fit(x_train, y_train, epochs=5)
+
+test_loss, test_acc = model.evaluate(x_test, y_test, verbose=2)
+print("Accuracy:", test_acc)
+print("Loss:", test_loss)
+
+# at this parte we see the loos and accurcy graphes 
+train_loss = history.history['loss']
+train_acc = history.history['accuracy']
+
+plt.figure(figsize=(12, 5))
+
+
+plt.subplot(1, 2, 1)
+plt.plot(train_loss, label='Loss Entraînement')
+plt.xlabel('Épochs')
+plt.ylabel('Loss')
+plt.title('Évolution de la Loss')
+plt.legend()
+
+
+plt.subplot(1, 2, 2)
+plt.plot(train_acc, label='Accuracy Entraînement')
+plt.xlabel('Épochs')
+plt.ylabel('Accuracy')
+plt.title('Évolution de Accuracy')
+plt.legend()
+plt.show()
+
+
+
